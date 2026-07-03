@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Special Surprise For Priya ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-red-deep: #8B0000;
+            --color-red-crimson: #DC143C;
+            --color-red-rose: #FF1744;
+            --color-gold: #FFD700;
+            --color-gold-light: #FFF8DC;
+            --color-gold-glow: rgba(255, 215, 0, 0.6);
+            --color-glass: rgba(255, 255, 255, 0.1);
+            --color-glass-border: rgba(255, 255, 255, 0.2);
+            --color-black: #000;
+            --color-text: #FFFFFF;
+            --font-luxury: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-script: 'Tangerine', cursive;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { width: 100%; height: 100%; overflow: hidden; background: #000; font-family: var(--font-body); color: var(--color-text); }
+        #intro-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 10000; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 1s ease-out; }
+        #intro-container.hidden { opacity: 0; pointer-events: none; }
+        .netflix-logo { font-family: var(--font-luxury); font-size: clamp(3rem, 10vw, 8rem); font-weight: 700; background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-red-rose) 50%, var(--color-gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: logoGlow 3s ease-in-out infinite, logoScale 2s ease-out; text-shadow: 0 0 80px var(--color-gold-glow); letter-spacing: 0.1em; }
+        @keyframes logoGlow { 0%, 100% { filter: drop-shadow(0 0 20px var(--color-gold-glow)); } 50% { filter: drop-shadow(0 0 40px var(--color-red-rose)); } }
+        @keyframes logoScale { 0% { transform: scale(0) rotate(-180deg); opacity: 0; } 60% { transform: scale(1.1) rotate(10deg); } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+        .intro-title { font-family: var(--font-luxury); font-size: clamp(1.5rem, 4vw, 3rem); margin-top: 2rem; text-align: center; opacity: 0; animation: fadeInUp 1s ease-out 1s forwards; background: linear-gradient(90deg, var(--color-gold-light), var(--color-gold), var(--color-gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .intro-subtitle { font-family: var(--font-script); font-size: clamp(1.2rem, 3vw, 2.5rem); margin-top: 1rem; color: var(--color-gold); opacity: 0; animation: fadeInUp 1s ease-out 1.5s forwards; }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } from { opacity: 0; transform: translateY(30px); } }
+        .luxury-start-btn { margin-top: 3rem; padding: 1.2rem 3rem; font-size: clamp(1rem, 2.5vw, 1.5rem); font-family: var(--font-body); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #000; background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 100%); border: 2px solid var(--color-gold); border-radius: 50px; cursor: pointer; position: relative; overflow: hidden; opacity: 0; animation: fadeInUp 1s ease-out 2s forwards; box-shadow: 0 0 30px var(--color-gold-glow), inset 0 0 20px rgba(255, 255, 255, 0.3); transition: all 0.3s ease; }
+        .luxury-start-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.5); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .luxury-start-btn:active::before { width: 300px; height: 300px; }
+        .luxury-start-btn:hover { transform: scale(1.05); box-shadow: 0 0 50px var(--color-gold-glow), inset 0 0 30px rgba(255, 255, 255, 0.5); }
+        #app { position: relative; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in; }
+        #app.active { opacity: 1; }
+        .scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; visibility: hidden; transition: opacity 2s ease-in-out, visibility 2s; background: radial-gradient(circle at center, #1a0000 0%, #000 100%); }
+        .scene.active { opacity: 1; visibility: visible; }
+        .glass-card { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 500px; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--color-glass); border: 2px solid var(--color-glass-border); border-radius: 30px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 80px var(--color-gold-glow), inset 0 0 60px rgba(255, 215, 0, 0.1); opacity: 0; animation: fadeInScale 2s ease-out 0.5s forwards, glassFloat 6s ease-in-out infinite 2s, romanticGlow 4s ease-in-out infinite 2s; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+        @keyframes fadeInScale { from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+        @keyframes glassFloat { 0%, 100% { transform: translate(-50%, -50%) translateY(0px); } 50% { transform: translate(-50%, -50%) translateY(-20px); } }
+        @keyframes romanticGlow { 0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 80px var(--color-gold-glow), 0 0 40px var(--color-red-rose); } 50% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 120px var(--color-red-rose), 0 0 60px var(--color-gold-glow); } }
+        .glass-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); animation: glassShine 3s ease-in-out infinite; border-radius: 30px; }
+        @keyframes glassShine { 0% { left: -100%; } 100% { left: 100%; } }
+        .photo-img { width: 100%; max-width: 350px; height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: 20px; border: 3px solid var(--color-gold); box-shadow: 0 0 30px var(--color-gold-glow); animation: photoZoom 20s ease-in-out infinite alternate; }
+        @keyframes photoZoom { 0% { transform: scale(1); } 100% { transform: scale(1.05); } }
+        .message-text { font-family: var(--font-luxury); font-size: clamp(1rem, 2.2vw, 1.5rem); line-height: 1.8; text-align: center; color: var(--color-gold-light); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 20px var(--color-gold-glow); animation: textFadeIn 2s ease-out 1s both; }
+        @keyframes textFadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        #gift-scene { background: radial-gradient(circle at center, #1a0000 0%, #000 100%); }
+        .gift-container { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+        .gift-box { width: clamp(150px, 30vw, 250px); height: clamp(150px, 30vw, 250px); margin: 0 auto 2rem; position: relative; cursor: pointer; animation: giftFloat 3s ease-in-out infinite, giftGlow 2s ease-in-out infinite; transition: transform 0.3s ease; z-index: 10; }
+        .gift-box:hover { transform: scale(1.1); }
+        @keyframes giftFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-30px); } }
+        @keyframes giftGlow { 0%, 100% { filter: drop-shadow(0 0 30px var(--color-gold-glow)); } 50% { filter: drop-shadow(0 0 60px var(--color-red-rose)); } }
+        .gift-box-svg { width: 100%; height: 100%; pointer-events: none; }
+        .gift-text { font-family: var(--font-luxury); font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--color-gold); text-shadow: 0 0 20px var(--color-gold-glow); animation: textPulse 2s ease-in-out infinite; }
+        @keyframes textPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        #particles-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
+        .particle { position: absolute; border-radius: 50%; pointer-events: none; }
+        #letter-scene { background: linear-gradient(135deg, #1a0000 0%, #000 50%, #1a0000 100%); overflow-y: auto; padding: 2rem 1rem; }
+        .letter-container { max-width: 800px; margin: 2rem auto; padding: clamp(2rem, 5vw, 4rem); background: var(--color-glass); border: 2px solid var(--color-glass-border); border-radius: 30px; backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 100px var(--color-gold-glow); }
+        .letter-title { font-family: var(--font-script); font-size: clamp(2.5rem, 6vw, 4rem); text-align: center; color: var(--color-gold); margin-bottom: 2rem; text-shadow: 0 0 30px var(--color-gold-glow); }
+        .typewriter-text { font-family: var(--font-luxury); font-size: clamp(1rem, 2vw, 1.3rem); line-height: 2; color: var(--color-gold-light); white-space: pre-wrap; word-wrap: break-word; min-height: 300px; }
+        .typewriter-text::after { content: '▋'; animation: blink 1s infinite; color: var(--color-gold); }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        .floating-heart { position: fixed; font-size: 2rem; animation: floatUp 8s ease-in infinite; pointer-events: none; z-index: 1000; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+        @media (max-width: 768px) { .glass-card { width: 95%; padding: 1.2rem; gap: 1rem; } .photo-img { max-width: 280px; } .message-text { font-size: 0.95rem; line-height: 1.6; } }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://files.catbox.moe/yw7ryz.m4a" type="audio/mp4">
+    </audio>
+    <div id="particles-container"></div>
+    <div id="intro-container">
+        <div class="netflix-logo">PRIYA</div>
+        <h1 class="intro-title">A Special Surprise For Priya ❤️</h1>
+        <p class="intro-subtitle">Made With Love By Ganesh</p>
+        <button class="luxury-start-btn" id="startBtn">Start The Magic ✨</button>
+    </div>
+    <div id="app">
+        <div class="scene" id="scene1">
+            <div class="glass-card">
+                <img src="Photo1.jpg" alt="Photo1" class="photo-img" onerror="this.style.display='none'; console.error('Photo1.jpg not found')">
+                <p class="message-text">प्रिया, तुझ्या आयुष्यात मी आल्यापासून प्रत्येक क्षण सोन्यासारखा वाटतो. तुझं अस्तित्वच माझ्यासाठी एक वरदान आहे. तुझ्या प्रेमाने माझं आयुष्य उजळून निघालं आहे ❤️</p>
+            </div>
+        </div>
+        <div class="scene" id="scene2">
+            <div class="glass-card">
+                <img src="Photo2.jpg" alt="Photo2" class="photo-img" onerror="this.style.display='none'; console.error('Photo2.jpg not found')">
+                <p class="message-text">वाढदिवसाच्या हार्दिक शुभेच्छा माझ्या राणीला! 🎂✨ आज तुझा दिवस आहे, आणि माझी प्रार्थना आहे की तुझ्या चेहऱ्यावरचं हे गोड हसू कधीच कमी होऊ नये. तू नेहमी आनंदी राहा, हेच माझं स्वप्न आहे 💖</p>
+            </div>
+        </div>
+        <div class="scene" id="scene3">
+            <div class="glass-card">
+                <img src="Photo3.jpg" alt="Photo3" class="photo-img" onerror="this.style.display='none'; console.error('Photo3.jpg not found')">
+                <p class="message-text">तुझ्या डोळ्यांत पाहिलं की मला माझं संपूर्ण विश्व दिसतं. तुझ्या मिठीत सापडली की सगळं दुःख विसरून जातं. तू माझ्या आयुष्यातील सर्वात सुंदर कविता आहेस प्रिया ❤️</p>
+            </div>
+        </div>
+        <div class="scene" id="scene4">
+            <div class="glass-card">
+                <img src="Photo4.jpg" alt="Photo4" class="photo-img" onerror="this.style.display='none'; console.error('Photo4.jpg not found')">
+                <p class="message-text">आज तुझ्या वाढदिवशी मी देवाकडे एवढीच मागणी करतो की तुझ्या आयुष्यात फक्त आनंद, यश आणि प्रेम असू दे. तुझी प्रत्येक इच्छा पूर्ण होवो, तुझं प्रत्येक स्वप्न सत्यात उतरू दे 🌟</p>
+            </div>
+        </div>
+        <div class="scene" id="scene5">
+            <div class="glass-card">
+                <img src="Photo5.jpg" alt="Photo5" class="photo-img" onerror="this.style.display='none'; console.error('Photo5.jpg not found')">
+                <p class="message-text">प्रिया, तू फक्त माझी प्रेयसी नाहीस, तू माझी सखी, माझी प्रेरणा, माझं सर्वस्व आहेस. तुझ्याशिवाय मी अपूर्ण आहे. तुझं प्रेम हेच माझ्या जगण्याचं कारण आहे 💕</p>
+            </div>
+        </div>
+        <div class="scene" id="gift-scene">
+            <div class="gift-container">
+                <div class="gift-box" id="giftBox">
+                    <svg class="gift-box-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#FFF8DC;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="redGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#DC143C;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#8B0000;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <rect x="40" y="80" width="120" height="100" fill="url(#redGradient)" filter="url(#glow)" rx="5"/>
+                        <rect x="35" y="60" width="130" height="30" fill="url(#redGradient)" filter="url(#glow)" rx="5"/>
+                        <rect x="90" y="60" width="20" height="120" fill="url(#goldGradient)"/>
+                        <rect x="35" y="75" width="130" height="20" fill="url(#goldGradient)"/>
+                        <ellipse cx="85" cy="55" rx="15" ry="20" fill="url(#goldGradient)" transform="rotate(-30 85 55)"/>
+                        <ellipse cx="115" cy="55" rx="15" ry="20" fill="url(#goldGradient)" transform="rotate(30 115 55)"/>
+                        <circle cx="100" cy="60" r="10" fill="url(#goldGradient)"/>
+                    </svg>
+                </div>
+                <p class="gift-text">Open Your Surprise ❤️</p>
+            </div>
+        </div>
+        <div class="scene" id="letter-scene">
+            <div class="letter-container">
+                <h2 class="letter-title">For My Priya ❤️</h2>
+                <div class="typewriter-text" id="letterText"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        const introContainer = document.getElementById('intro-container');
+        const app = document.getElementById('app');
+        const startBtn = document.getElementById('startBtn');
+        const giftBox = document.getElementById('giftBox');
+        const letterText = document.getElementById('letterText');
+        const letterContent = `प्रिय प्रिया ❤️,
+
+आजचा दिवस माझ्यासाठी खूप खास आहे, कारण आज तुझा वाढदिवस आहे. 🎂✨
+
+माझ्या आयुष्यात आलेली सर्वात सुंदर गोष्ट म्हणजे तू. तुझ्यामुळे प्रत्येक दिवस खास वाटतो, प्रत्येक क्षण आनंदाने भरून जातो. तुझं हसणं माझ्या चेहऱ्यावर हसू आणतं, आणि तुझी आठवण माझ्या मनाला नेहमीच शांतता देते. ❤️
+
+तुझ्यासोबत घालवलेला प्रत्येक क्षण माझ्या हृदयात कायमचा कोरलेला आहे. तू माझ्यासाठी फक्त एक व्यक्ती नाहीस, तर माझ्या आयुष्याचा सर्वात सुंदर भाग आहेस. तुझी साथ, तुझं प्रेम आणि तुझी काळजी माझ्यासाठी अनमोल आहे. 💖
+
+आज तुझ्या या खास दिवशी मी देवाकडे एवढीच प्रार्थना करतो की तुझी प्रत्येक इच्छा पूर्ण होवो, तुझी प्रत्येक स्वप्नं सत्यात उतरू देत आणि तुझ्या चेहऱ्यावरचं हसू कधीही कमी होऊ नये. ✨
+
+कदाचित मी प्रत्येक वेळी माझ्या भावना शब्दांत व्यक्त करू शकत नाही, पण एक गोष्ट मनापासून सांगू इच्छितो...
+
+तू माझ्यासाठी खूप खास आहेस. ❤️
+
+तुझा आनंद, तुझं हसणं आणि तुझं सुख हेच माझ्यासाठी सर्वात मोठं गिफ्ट आहे.
+
+आज आणि कायम, तुला आयुष्यात भरपूर प्रेम, आनंद, यश आणि सुख मिळो हीच मनापासून इच्छा.
+
+🎂 Happy Birthday My Beautiful Priya ❤️
+
+नेहमी हसत रहा, कारण तुझं हसणंच माझ्या जगण्याचं सर्वात सुंदर कारण आहे... ❤️✨
+
+Forever Yours,
+
+Ganesh ❤️`;
+        
+        startBtn.addEventListener('click', async () => {
+            try {
+                bgMusic.volume = 0.7;
+                await bgMusic.play();
+                console.log('Music playing successfully');
+            } catch (err) { 
+                console.error('Audio play failed:', err);
+            }
+            introContainer.classList.add('hidden');
+            setTimeout(() => { 
+                app.classList.add('active'); 
+                startScenes(); 
+                createFloatingHearts(); 
+            }, 1000);
+        });
+        
+        function startScenes() {
+            showScene(1);
+            setTimeout(() => showScene(2), 6000);  // 6 seconds
+            setTimeout(() => showScene(3), 12000); // 6 seconds
+            setTimeout(() => showScene(4), 18000); // 6 seconds
+            setTimeout(() => showScene(5), 24000); // 6 seconds
+            setTimeout(() => showScene('gift'), 30000); // 6 seconds
+        }
+        
+        function showScene(sceneNum) {
+            document.querySelectorAll('.scene').forEach(s => {
+                s.classList.remove('active');
+            });
+            const sceneId = sceneNum === 'gift' ? 'gift-scene' : `scene${sceneNum}`;
+            const scene = document.getElementById(sceneId);
+            if (scene) scene.classList.add('active');
+        }
+        
+        giftBox.addEventListener('click', () => {
+            console.log('Gift box clicked!');
+            createFireworks();
+            createConfetti();
+            createGoldenParticles();
+            setTimeout(() => {
+                document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+                document.getElementById('letter-scene').classList.add('active');
+                letterText.textContent = '';
+                setTimeout(() => typewriterEffect(), 500);
+            }, 2000);
+        });
+        
+        function createFireworks() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'particle';
+                    firework.style.left = Math.random() * 100 + '%';
+                    firework.style.top = Math.random() * 100 + '%';
+                    firework.style.width = '4px';
+                    firework.style.height = '4px';
+                    firework.style.background = `hsl(${Math.random() * 60 + 30}, 100%, 50%)`;
+                    firework.style.boxShadow = `0 0 20px ${firework.style.background}`;
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 5 + 3;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity;
+                    container.appendChild(firework);
+                    let posX = parseFloat(firework.style.left);
+                    let posY = parseFloat(firework.style.top);
+                    let opacity = 1;
+                    const animate = () => {
+                        posX += vx * 0.5;
+                        posY += vy * 0.5 + 0.5;
+                        opacity -= 0.02;
+                        firework.style.left = posX + '%';
+                        firework.style.top = posY + '%';
+                        firework.style.opacity = opacity;
+                        if (opacity > 0) { requestAnimationFrame(animate); } else { firework.remove(); }
+                    };
+                    animate();
+                }, i * 50);
+            }
+        }
+        function createConfetti() {
+            const container = document.getElementById('particles-container');
+            const colors = ['#FFD700', '#DC143C', '#FF1744', '#FFF8DC', '#FF69B4'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'particle';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = Math.random() * 10 + 5 + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    container.appendChild(confetti);
+                    let posY = -10;
+                    let rotation = 0;
+                    const speed = Math.random() * 3 + 2;
+                    const rotationSpeed = Math.random() * 10 - 5;
+                    const animate = () => {
+                        posY += speed;
+                        rotation += rotationSpeed;
+                        confetti.style.top = posY + 'px';
+                        confetti.style.transform = `rotate(${rotation}deg)`;
+                        if (posY < window.innerHeight) { requestAnimationFrame(animate); } else { confetti.remove(); }
+                    };
+                    animate();
+                }, i * 20);
+            }
+        }
+        function createGoldenParticles() {
+            const container = document.getElementById('particles-container');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = '50%';
+                particle.style.top = '50%';
+                particle.style.width = '6px';
+                particle.style.height = '6px';
+                particle.style.background = '#FFD700';
+                particle.style.boxShadow = '0 0 15px #FFD700';
+                const angle = (Math.PI * 2 * i) / 30;
+                const velocity = 3;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                container.appendChild(particle);
+                let posX = 50;
+                let posY = 50;
+                const animate = () => {
+                    posX += vx;
+                    posY += vy;
+                    particle.style.left = posX + '%';
+                    particle.style.top = posY + '%';
+                    particle.style.opacity = parseFloat(particle.style.opacity || 1) - 0.02;
+                    if (parseFloat(particle.style.opacity) > 0) { requestAnimationFrame(animate); } else { particle.remove(); }
+                };
+                animate();
+            }
+        }
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 2000);
+        }
+        function typewriterEffect() {
+            let i = 0;
+            const speed = 50;
+            function type() {
+                if (i < letterContent.length) {
+                    letterText.textContent += letterContent.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+        window.addEventListener('error', (e) => { console.error('Error:', e.message); });
+        bgMusic.onerror = function() { console.error('Audio failed to load'); };
+    </script>
+</body>
+</html>
